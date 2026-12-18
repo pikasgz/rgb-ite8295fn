@@ -4,7 +4,7 @@ After=multi-user.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/python3 /opt/ite8295fn-rgb/ite8295fn-rgb.py --daemon
+ExecStart=/usr/bin/python3 /opt/rgb-ite8295fn/rgb-ite8295fn.py --daemon
 Restart=on-failure
 RestartSec=2
 
