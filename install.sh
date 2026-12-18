@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-APP_DIR=/opt/ite8295fn-rgb
+APP_DIR=/opt/rgb-ite8295fn
 SOURCE_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 
 if [[ $EUID -ne 0 ]]; then
@@ -32,27 +32,27 @@ if [[ $(printf '%s\n' 6.15 "$kernel" | sort -V | head -n1) != 6.15 ]]; then
 fi
 
 install -d -m 0755 "$APP_DIR"
-install -m 0644 "$SOURCE_DIR/ite8295fn-rgb.py" "$APP_DIR/ite8295fn-rgb.py"
-install -m 0644 "$SOURCE_DIR/ite8295fn-rgb.service" /etc/systemd/system/ite8295fn-rgb.service
+install -m 0644 "$SOURCE_DIR/rgb-ite8295fn.py" "$APP_DIR/rgb-ite8295fn.py"
+install -m 0644 "$SOURCE_DIR/rgb-ite8295fn.service" /etc/systemd/system/rgb-ite8295fn.service
 
 temporary_bin=$(mktemp)
 cat > "$temporary_bin" <<'WRAPPER'
 #!/usr/bin/env bash
 set -Eeuo pipefail
 if [[ $EUID -ne 0 ]]; then
-    exec sudo /usr/bin/python3 /opt/ite8295fn-rgb/ite8295fn-rgb.py "$@"
+    exec sudo /usr/bin/python3 /opt/rgb-ite8295fn/rgb-ite8295fn.py "$@"
 fi
-exec /usr/bin/python3 /opt/ite8295fn-rgb/ite8295fn-rgb.py "$@"
+exec /usr/bin/python3 /opt/rgb-ite8295fn/rgb-ite8295fn.py "$@"
 WRAPPER
-install -o root -g root -m 0755 "$temporary_bin" /usr/local/bin/ite8295fn-rgb
+install -o root -g root -m 0755 "$temporary_bin" /usr/local/bin/rgb-ite8295fn
 rm -f "$temporary_bin"
 
-if [[ ! -e /etc/ite8295fn-rgb.conf ]]; then
-    printf 'MODE=rainbow\nCOLOR=8000FF\nSPEED=0.08\nBRIGHTNESS=keep\n' > /etc/ite8295fn-rgb.conf
-    chmod 0644 /etc/ite8295fn-rgb.conf
+if [[ ! -e /etc/rgb-ite8295fn.conf ]]; then
+    printf 'MODE=rainbow\nCOLOR=8000FF\nSPEED=0.08\nBRIGHTNESS=keep\n' > /etc/rgb-ite8295fn.conf
+    chmod 0644 /etc/rgb-ite8295fn.conf
 fi
 
 modprobe i2c-dev
 systemctl daemon-reload
-systemctl enable --now ite8295fn-rgb.service
-echo "ITE8295FN RGB installed. Run: ite8295fn-rgb blue"
+systemctl enable --now rgb-ite8295fn.service
+echo "ITE8295FN RGB installed. Run: rgb-ite8295fn blue"
