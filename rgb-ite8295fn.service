@@ -1,0 +1,12 @@
+[Unit]
+Description=MSI RX 5700 XT Gaming X RGB lighting
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/rgb-ite8295fn/rgb-ite8295fn.py --daemon
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
