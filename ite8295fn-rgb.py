@@ -14,8 +14,8 @@ import subprocess
 import sys
 import time
 
-CONFIG = Path("/etc/ite8295fn-rgb.conf")
-SERVICE = "ite8295fn-rgb.service"
+CONFIG = Path("/etc/rgb-ite8295fn.conf")
+SERVICE = "rgb-ite8295fn.service"
 PCI_VENDOR = "0x1002"
 PCI_DEVICE = "0x731f"
 PCI_SUBSYSTEM_VENDOR = "0x1462"
