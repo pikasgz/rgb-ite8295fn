@@ -26,8 +26,8 @@ This protocol is derived from OpenRGB's legacy MSI GPU controller and has been e
 Clone the repository and run:
 
 ```bash
-git clone https://github.com/pikasgz/ite8295fn-rgb.git
-cd ite8295fn-rgb
+git clone https://github.com/pikasgz/rgb-ite8295fn.git
+cd rgb-ite8295fn
 sudo ./install.sh
 ```
 
@@ -36,21 +36,21 @@ The installer checks the kernel version, installs `python3` and `i2c-tools` if m
 ## Usage
 
 ```bash
-ite8295fn-rgb red
-ite8295fn-rgb '#FF8000'
-ite8295fn-rgb FF8000
-ite8295fn-rgb blue
-ite8295fn-rgb rainbow
-ite8295fn-rgb breathing cyan
-ite8295fn-rgb strobe
-ite8295fn-rgb off
-ite8295fn-rgb status
-ite8295fn-rgb brightness
-ite8295fn-rgb brightness 37
-ite8295fn-rgb brightness 100
+rgb-ite8295fn red
+rgb-ite8295fn '#FF8000'
+rgb-ite8295fn FF8000
+rgb-ite8295fn blue
+rgb-ite8295fn rainbow
+rgb-ite8295fn breathing cyan
+rgb-ite8295fn strobe
+rgb-ite8295fn off
+rgb-ite8295fn status
+rgb-ite8295fn brightness
+rgb-ite8295fn brightness 37
+rgb-ite8295fn brightness 100
 ```
 
-Named colors: `red`, `green`, `blue`, `yellow`, `cyan`, `magenta`, `purple`, `orange`, `pink`, `white`, `warmwhite`, and `off`. Custom HEX colors use six hexadecimal digits (`RRGGBB`). The leading `#` is optional; omit it to avoid shell quoting, for example `ite8295fn-rgb FF8000`.
+Named colors: `red`, `green`, `blue`, `yellow`, `cyan`, `magenta`, `purple`, `orange`, `pink`, `white`, `warmwhite`, and `off`. Custom HEX colors use six hexadecimal digits (`RRGGBB`). The leading `#` is optional; omit it to avoid shell quoting, for example `rgb-ite8295fn FF8000`.
 
 Effects:
 - `rainbow`: uses the controller's native Rainbow mode.
@@ -59,14 +59,14 @@ Effects:
 - `brightness`: reads the current hardware brightness; `brightness <0-100>` sets it in 1% register increments. Static colors use the requested value; native breathing uses 100%, while strobe alternates 100% and 0%. Actual optical granularity may be quantized by the GPU firmware.
 - `--speed`: optional software update interval from 0.02 to 2 seconds for strobe. Rainbow and breathing are hardware-driven.
 
-Static colors and effects are reapplied by the systemd service. Settings, including the requested brightness, are stored in `/etc/ite8295fn-rgb.conf`.
+Static colors and effects are reapplied by the systemd service. Settings, including the requested brightness, are stored in `/etc/rgb-ite8295fn.conf`.
 
 ## Service
 
 ```bash
-systemctl status ite8295fn-rgb.service
-journalctl -u ite8295fn-rgb.service -f
-sudo systemctl restart ite8295fn-rgb.service
+systemctl status rgb-ite8295fn.service
+journalctl -u rgb-ite8295fn.service -f
+sudo systemctl restart rgb-ite8295fn.service
 ```
 
 ## Uninstallation
