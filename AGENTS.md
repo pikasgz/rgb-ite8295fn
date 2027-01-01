@@ -14,3 +14,9 @@
 - Never commit or publish credentials, secrets, private data, or confidential infrastructure details.
 - Inspect affected files and references before editing. Run relevant available checks, review the complete diff, and report exactly what was and was not validated. Never claim a test or runtime check was performed when it was not.
 - Use SSH remote URLs (`git@github.com:OWNER/REPOSITORY.git`) in GitHub `git clone` commands; assume the user's SSH key must be configured and authorized.
+
+## Pull Request Branch Cleanup
+
+- After a pull request is successfully merged, delete its source branch when it is a task or temporary branch and is no longer needed. Never delete the target branch, a protected branch, or a branch still used by other work.
+- Enable GitHub's "Automatically delete head branches" repository setting whenever repository administration permissions allow it. If that setting is unavailable or disabled, explicitly delete the merged source branch after verifying the PR is merged and the branch is safe to remove.
+- Do not leave merged task branches behind; verify the source branch is gone after cleanup.
