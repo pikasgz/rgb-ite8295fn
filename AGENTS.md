@@ -37,3 +37,7 @@
 ### GitHub Clone URLs
 - Use SSH remote URLs (`git@github.com:OWNER/REPOSITORY.git`) in GitHub `git clone` commands.
 - Assume the user's SSH key must be configured with GitHub and authorized for private repositories.
+
+## Pull Request Merge Strategy
+
+- Merge every pull request using GitHub's **Squash and merge** method. Do not use **Create a merge commit** or **Rebase and merge**.
