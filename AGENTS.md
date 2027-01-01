@@ -20,3 +20,7 @@
 - After a pull request is successfully merged, delete its source branch when it is a task or temporary branch and is no longer needed. Never delete the target branch, a protected branch, or a branch still used by other work.
 - Enable GitHub's "Automatically delete head branches" repository setting whenever repository administration permissions allow it. If that setting is unavailable or disabled, explicitly delete the merged source branch after verifying the PR is merged and the branch is safe to remove.
 - Do not leave merged task branches behind; verify the source branch is gone after cleanup.
+
+## Pull Request Merge Strategy
+
+- Merge every pull request using GitHub's **Squash and merge** method. Do not use **Create a merge commit** or **Rebase and merge**.
